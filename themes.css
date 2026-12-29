@@ -1,0 +1,5 @@
+:root { --accent: #7c6cff; --on-accent: #fff; }
+:root, [data-theme="dark"] { --bg:#17181c; --side:#111216; --panel:#212329; --text:#e8e9ed; --muted:#9a9daa; --line:#30323a; color-scheme: dark; }
+[data-theme="light"] { --bg:#fff; --side:#f4f5f7; --panel:#eeeff3; --text:#1c1d22; --muted:#626672; --line:#dddfe5; color-scheme: light; }
+[data-theme="midnight"] { --bg:#0b1224; --side:#080e1c; --panel:#131c33; --text:#dfe6f7; --muted:#8c99b8; --line:#223052; color-scheme: dark; }
+[data-theme="oled"] { --bg:#000; --side:#000; --panel:#101012; --text:#eee; --muted:#929298; --line:#222226; color-scheme: dark; }

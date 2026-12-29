@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DIAXY — Your AI, Your Space.</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <aside>
+    <div class="brand"><img src="logo.svg" alt="">DIAXY</div>
+    <button id="new" class="primary">+ Chat baru</button>
+    <nav id="history" aria-label="Riwayat percakapan"></nav>
+    <button id="open-settings">⚙ Pengaturan</button>
+    <button id="clear">Hapus semua riwayat</button>
+  </aside>
+  <div id="shade"></div>
+  <main>
+    <header><button id="menu" aria-label="Buka menu">☰</button><h1 id="title">DIAXY</h1><small id="model-name"></small></header>
+    <section id="messages" aria-live="polite"></section>
+    <form id="composer">
+      <textarea id="input" rows="1" placeholder="Tanya DIAXY…" aria-label="Pesan"></textarea>
+      <button id="send" class="primary" aria-label="Kirim">↑</button>
+    </form>
+  </main>
+  <dialog id="settings">
+    <form id="settings-form" method="dialog">
+      <h2>Pengaturan</h2>
+      <label>Provider<select name="provider"></select></label>
+      <label>Endpoint (URL backend atau API)<input name="endpoint" type="url" placeholder="https://nama.workers.dev"></label>
+      <label>Token akses (tersimpan di browser ini)<input name="token" type="password" autocomplete="off"></label>
+      <label>Model<input name="model" required></label>
+      <p><button type="button" id="load-models">Muat daftar model</button> <small id="model-status"></small></p>
+      <select id="model-list" aria-label="Daftar model" hidden></select>
+      <label>System prompt<textarea name="systemPrompt" rows="3"></textarea></label>
+      <label><input name="useTemp" type="checkbox"> Kirim temperature: <output id="tempval"></output></label>
+      <input name="temperature" type="range" min="0" max="2" step="0.1" aria-label="Temperature">
+      <label>Tema<select name="theme">
+        <option value="dark">Dark</option><option value="light">Light</option>
+        <option value="midnight">Midnight</option><option value="oled">OLED Black</option>
+      </select></label>
+      <label>Warna aksen <input name="accent" type="color"></label>
+      <button class="primary">Simpan</button> <button type="button" id="cancel">Batal</button>
+    </form>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script src="storage.js"></script>
+  <script src="markdown.js"></script>
+  <script src="ai.js"></script>
+  <script src="settings.js"></script>
+  <script src="chat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
